@@ -15,7 +15,7 @@ function New-Shortcut($name, $target, $arguments) {
 }
 
 New-Shortcut 'Claude (Main)'   $alias ''
-New-Shortcut 'Claude (Second)' $alias "--user-data-dir=`"$dataDir`""
+& "$PSScriptRoot\make-taskbar-shortcut.ps1"   # Claude (Second), with its own taskbar button
 New-Shortcut 'Claude (Second) - Paste sign-in link' `
     "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" `
     "-NoProfile -ExecutionPolicy Bypass -File `"$PSScriptRoot\paste-signin-second.ps1`""

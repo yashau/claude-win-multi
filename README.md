@@ -15,6 +15,17 @@ powershell -ExecutionPolicy Bypass -File .\setup-shortcuts.ps1
 This creates three desktop shortcuts: **Claude (Main)**, **Claude (Second)** and
 **Claude (Second) - Paste sign-in link**.
 
+## Separate taskbar button
+
+Both profiles come from the same Store package, so Windows groups them under one
+taskbar button. The **Claude (Second)** shortcut runs `launch-second.ps1`, which starts
+the profile and then gives its windows their own taskbar ID (`Claude.SecondProfile`)
+while it runs. A small hidden PowerShell stays running in the background to do this.
+
+To pin it: open Claude (Second) from the desktop shortcut, then right-click its taskbar
+button → **Pin to taskbar**. Pin the main one from the Start menu as usual.
+`make-taskbar-shortcut.ps1` rebuilds just the Claude (Second) shortcut.
+
 ## Signing in to the second profile
 
 Windows always sends `claude://` sign-in links to the main profile. To get around that:
