@@ -20,7 +20,7 @@ function New-BadgedPng([int]$size, [string]$text) {
     $g.FillEllipse((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 31, 31, 31))),
                    $x + $ring, $y + $ring, $d - 2 * $ring, $d - 2 * $ring)
 
-    $font = New-Object System.Drawing.Font 'Segoe UI', ([single]($d * 0.62)), ([System.Drawing.FontStyle]::Bold), ([System.Drawing.GraphicsUnit]::Pixel)
+    $font = New-Object System.Drawing.Font 'Segoe UI', ([single]($d * $(if ($text.Length -gt 1) { 0.46 } else { 0.62 }))), ([System.Drawing.FontStyle]::Bold), ([System.Drawing.GraphicsUnit]::Pixel)
     $fmt = New-Object System.Drawing.StringFormat
     $fmt.Alignment = 'Center'; $fmt.LineAlignment = 'Center'
     $rect = New-Object System.Drawing.RectangleF ([single]$x), ([single]($y + $d * 0.03)), ([single]$d), ([single]$d)
