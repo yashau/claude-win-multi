@@ -26,6 +26,13 @@ To pin it: open Claude (Second) from the desktop shortcut, then right-click its 
 button → **Pin to taskbar**. Pin the main one from the Start menu as usual.
 `make-taskbar-shortcut.ps1` rebuilds just the Claude (Second) shortcut.
 
+## Numbered icons
+
+`make-icons.ps1` draws a numbered badge (1, 2, 3, …) onto the installed Claude logo and
+writes `icons\claude-N.ico`; `make-taskbar-shortcut.ps1` then uses 1 for Main and 2 for
+Second. To show the "1" on the taskbar, unpin the Store Claude and pin the
+**Claude (Main)** shortcut instead (right-click → Show more options → Pin to taskbar).
+
 ## Signing in to the second profile
 
 Windows always sends `claude://` sign-in links to the main profile. To get around that:

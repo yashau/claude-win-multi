@@ -7,6 +7,7 @@ $pkg     = Get-AppxPackage Claude | Select-Object -First 1
 $icon    = if ($pkg) { "$($pkg.InstallLocation)\app\Claude.exe,0" } else { "$alias,0" }
 
 New-Item -ItemType Directory -Force $dataDir | Out-Null
+& "$PSScriptRoot\make-icons.ps1"   # numbered icons in .\icons
 $ws = New-Object -ComObject WScript.Shell
 
 function New-Shortcut($name, $target, $arguments) {

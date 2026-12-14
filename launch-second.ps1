@@ -6,7 +6,7 @@ param([string]$DataDir = "$env:USERPROFILE\.claude-instances\second",
 
 $alias = "$env:LOCALAPPDATA\Microsoft\WindowsApps\claude-desktop.exe"
 $pkg   = Get-AppxPackage Claude | Select-Object -First 1
-$icon  = if ($pkg) { "$($pkg.InstallLocation)\app\Claude.exe,0" } else { "$alias,0" }
+$icon  = if (Test-Path "$PSScriptRoot\icons\claude-2.ico") { "$PSScriptRoot\icons\claude-2.ico,0" } elseif ($pkg) { "$($pkg.InstallLocation)\app\Claude.exe,0" } else { "$alias,0" }
 $relaunch = "`"$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe`" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`""
 
 Add-Type -TypeDefinition @'

@@ -1,5 +1,6 @@
-# Points the "Claude (Second)" desktop shortcut at launch-second.ps1 and gives it the
-# same AppUserModelID as the second profile's windows, so pinning it groups correctly.
+# Rebuilds the "Claude (Main)" and "Claude (Second)" desktop shortcuts with numbered icons
+# (run make-icons.ps1 first). Each carries the same taskbar ID as its profile's windows,
+# so a pinned shortcut and the running windows share one taskbar button.
 param([string]$AppId = 'Claude.SecondProfile', [string]$Name = 'Claude (Second)')
 
 $desk = [Environment]::GetFolderPath('Desktop')
@@ -9,7 +10,7 @@ $ws   = New-Object -ComObject WScript.Shell
 $s    = $ws.CreateShortcut($lnk)
 $s.TargetPath   = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
 $s.Arguments    = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSScriptRoot\launch-second.ps1`""
-$s.IconLocation = "$($pkg.InstallLocation)\app\Claude.exe,0"
+$s.IconLocation = if (Test-Path "$PSScriptRoot\icons\claude-2.ico") { "$PSScriptRoot\icons\claude-2.ico,0" } else { "$($pkg.InstallLocation)\app\Claude.exe,0" }
 $s.WindowStyle  = 7   # minimized, so the PowerShell window barely flashes
 $s.Description  = 'Claude - second profile'
 $s.Save()
@@ -41,3 +42,14 @@ public static class LnkId {
 '@
 [LnkId]::Set($lnk, $AppId)
 Write-Host "Updated $lnk"
+
+# Main profile: same taskbar ID as the Store app, so it shares the main windows' button
+$main = "$desk\Claude (Main).lnk"
+$m = $ws.CreateShortcut($main)
+$m.TargetPath   = "$env:LOCALAPPDATA\Microsoft\WindowsApps\claude-desktop.exe"
+$m.Arguments    = ''
+$m.IconLocation = if (Test-Path "$PSScriptRoot\icons\claude-1.ico") { "$PSScriptRoot\icons\claude-1.ico,0" } else { "$($pkg.InstallLocation)\app\Claude.exe,0" }
+$m.Description  = 'Claude - main profile'
+$m.Save()
+[LnkId]::Set($main, "$($pkg.PackageFamilyName)!Claude")
+Write-Host "Updated $main"
